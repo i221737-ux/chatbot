@@ -1,4 +1,18 @@
+---
+title: Spice Garden Chatbot
+emoji: 🍽️
+colorFrom: red
+colorTo: yellow
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # Spice Garden – Restaurant Chatbot (built from scratch)
+
+## Deployment (Hugging Face Spaces)
+Every push to `main` on GitHub is copied to the Space by `.github/workflows/sync-to-hf.yml`, and the Space rebuilds itself.
+Setup is described in `DEPLOY.md`.
 
 | File | Purpose |
 |---|---|
