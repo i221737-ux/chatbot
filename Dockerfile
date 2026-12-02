@@ -2,11 +2,10 @@ FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 PORT=8000
 
-# CPU-only PyTorch (~200 MB instead of ~2.5 GB for the CUDA build); the trained model is tiny
-RUN pip install --no-cache-dir torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu \
- && pip install --no-cache-dir flask==2.3.3 gunicorn==23.0.0
+# No PyTorch: the trained model is served with NumPy (models/intent_model.npz)
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
-# Hugging Face Spaces runs containers as user 1000; give it ownership so it can write data/orders.json
 RUN useradd -m -u 1000 user
 USER user
 WORKDIR /home/user/app

@@ -1,0 +1,3 @@
+# Local training on your GPU. Install the CUDA build of PyTorch from pytorch.org, then:
+-r requirements.txt
+torch==2.14.1

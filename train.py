@@ -121,6 +121,9 @@ def main():
             (ROOT / "models").mkdir(exist_ok=True)
             torch.save({"state": model.state_dict(), "vocab": vocab.itos, "labels": labels}, ROOT / "models" / "intent_model.pt")
     print(f"Done in {time.time() - t0:.1f}s. Best val accuracy on unseen phrasings: {best:.3f}")
+    from model_numpy import export   # NumPy copy of the weights, used on servers without PyTorch
+    export(ROOT / "models" / "intent_model.pt", ROOT / "models" / "intent_model.npz")
+    print("Exported models/intent_model.npz for deployment")
 
 
 if __name__ == "__main__":

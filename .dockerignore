@@ -5,3 +5,4 @@ __pycache__/
 .env
 data/orders.json
 test_*.py
+models/intent_model.pt

@@ -9,11 +9,20 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-import torch
+import os
 
 from i18n import CATEGORY_NAMES, t
-from model import IntentTransformer, Vocab
 from nlu import EntityExtractor, detect_language, load_menu, tokenize
+
+# PyTorch on your laptop (GPU); plain NumPy on servers, where torch isn't installed.
+try:
+    if os.environ.get("BOT_BACKEND") == "numpy":
+        raise ImportError
+    import torch
+    from model import IntentTransformer
+    from model_vocab import Vocab
+except ImportError:
+    torch = None
 
 ROOT = Path(__file__).parent
 ORDERS_FILE = ROOT / "data" / "orders.json"
@@ -22,7 +31,16 @@ YES_WORDS = {"yes", "yeah", "ok", "okay", "sure", "confirm", "haan", "han", "ji"
 _lock = threading.Lock()
 
 
-class IntentClassifier:
+def IntentClassifier():
+    if torch is None:
+        from model_numpy import NumpyIntentModel
+        m = NumpyIntentModel(ROOT / "models" / "intent_model.npz")
+        m.device = "cpu (numpy)"
+        return m
+    return TorchIntentClassifier()
+
+
+class TorchIntentClassifier:
     def __init__(self, path=ROOT / "models" / "intent_model.pt"):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         ckpt = torch.load(path, map_location=self.device)
@@ -34,8 +52,11 @@ class IntentClassifier:
         self.model.load_state_dict(ckpt["state"])
         self.model.eval()
 
-    @torch.no_grad()
     def predict(self, tokens):
+        with torch.no_grad():
+            return self._predict(tokens)
+
+    def _predict(self, tokens):
         ids = torch.tensor([self.vocab.encode(tokens)], device=self.device)
         ng = torch.tensor([self.vocab.encode_ngrams(tokens)], device=self.device)
         probs = self.model(ids, ng).softmax(-1)[0]

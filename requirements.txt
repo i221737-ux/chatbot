@@ -1,5 +1,4 @@
-# For local GPU training install the CUDA build of torch from pytorch.org instead.
-# The Dockerfile installs the smaller CPU-only build for servers.
-torch==2.14.1
+# Server (serving the trained model): no PyTorch needed, the model runs in NumPy.
+numpy==2.3.3
 flask==2.3.3
 gunicorn==23.0.0
