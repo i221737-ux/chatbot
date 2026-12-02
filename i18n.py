@@ -1,0 +1,83 @@
+"""Bot reply texts in English (en), Urdu script (ur) and Roman Urdu (roman)."""
+
+STRINGS = {
+    "empty_msg": {"en": "Please type a message.", "ur": "براہ کرم کوئی پیغام لکھیں۔", "roman": "Meharbani kar ke koi message likhein."},
+    "fallback": {
+        "en": "Sorry, I didn't quite get that. You can ask for the **menu**, order something like *\"2 zinger burgers and a coke\"*, ask for your **bill**, or type **staff** to reach a person.",
+        "ur": "معذرت، میں سمجھ نہیں سکا۔ آپ **مینو** دیکھ سکتے ہیں، آرڈر کر سکتے ہیں جیسے *\"دو زنگر برگر اور ایک کوک\"*، **بل** مانگ سکتے ہیں، یا عملے سے بات کے لیے **ویٹر کو بلائیں** لکھیں۔",
+        "roman": "Maazrat, main samajh nahi saka. Aap **menu** dekh sakte hain, order kar sakte hain jaise *\"do zinger aur ek coke chahiye\"*, **bill** maang sakte hain, ya **staff** likh kar kisi se baat kar sakte hain.",
+    },
+    "greet": {
+        "en": "Welcome to **{name}**! 👋 I can show you the menu, take your order and calculate your bill. What would you like today?",
+        "ur": "**{name}** میں خوش آمدید! 👋 میں آپ کو مینو دکھا سکتا ہوں، آرڈر لے سکتا ہوں اور بل بنا سکتا ہوں۔ آج آپ کیا لیں گے؟",
+        "roman": "**{name}** mein khush aamdeed! 👋 Main aap ko menu dikha sakta hoon, order le sakta hoon aur bill bana sakta hoon. Aaj aap kya lenge?",
+    },
+    "goodbye": {"en": "Thank you for visiting {name}!{extra} Have a great day.", "ur": "{name} آنے کا شکریہ!{extra} اللہ حافظ۔", "roman": "{name} aane ka shukriya!{extra} Allah Hafiz."},
+    "goodbye_cart": {"en": " You still have items in your cart, so type **confirm** if you'd like to place the order.",
+                     "ur": " آپ کی کارٹ میں ابھی چیزیں ہیں، آرڈر کے لیے **آرڈر کنفرم کریں** لکھیں۔",
+                     "roman": " Aap ki cart mein abhi cheezein hain, order ke liye **confirm** likhein."},
+    "thanks": {"en": "You're welcome! Anything else I can get for you?", "ur": "کوئی بات نہیں! اور کچھ چاہیے؟", "roman": "Koi baat nahi! Aur kuch chahiye?"},
+    "menu_tail": {"en": "Just tell me what you'd like to order.", "ur": "بتائیں آپ کیا آرڈر کرنا چاہیں گے۔", "roman": "Batayein aap kya order karna chahenge."},
+    "which_one": {"en": "Sure! Which one would you like?", "ur": "ضرور! کون سا لیں گے؟", "roman": "Zaroor! Kaunsa lenge?"},
+    "what_order": {"en": "What would you like to order? Type **menu** to see everything.", "ur": "آپ کیا آرڈر کرنا چاہیں گے؟ سب کچھ دیکھنے کے لیے **مینو** لکھیں۔", "roman": "Aap kya order karna chahenge? Sab dekhne ke liye **menu** likhein."},
+    "bulk": {"en": "That's a very large quantity ({q}). For bulk orders please type **staff** to talk to our team.",
+             "ur": "یہ بہت بڑی تعداد ہے ({q})۔ بڑے آرڈر کے لیے **ویٹر کو بلائیں** لکھیں۔",
+             "roman": "Yeh bohat bari tadaad hai ({q}). Bare order ke liye **staff** likhein."},
+    "added": {"en": "Added: {items}.\nCart subtotal: {sub}.", "ur": "شامل کر دیا: {items}۔\nکارٹ کا ذیلی ٹوٹل: {sub}۔", "roman": "Add kar diya: {items}.\nCart subtotal: {sub}."},
+    "upsell": {"en": "\nWould you like a drink with that? Our **Mint Lemonade** is a favourite.",
+               "ur": "\nساتھ میں کوئی مشروب؟ ہمارا **منٹ لیمونیڈ** سب کو پسند ہے۔",
+               "roman": "\nSaath mein koi drink? Hamara **Mint Lemonade** sab ko pasand hai."},
+    "added_tail": {"en": "\nSay **bill** to see the total or **confirm** to place the order.",
+                   "ur": "\nٹوٹل دیکھنے کے لیے **بل** یا آرڈر کے لیے **آرڈر کنفرم کریں** لکھیں۔",
+                   "roman": "\nTotal ke liye **bill** ya order ke liye **confirm** likhein."},
+    "which_remove": {"en": "Which item should I remove? Here's your cart:\n", "ur": "کون سی چیز ہٹاؤں؟ یہ آپ کی کارٹ ہے:\n", "roman": "Kaunsi cheez hataoon? Yeh aap ki cart hai:\n"},
+    "empty_paren": {"en": "(empty)", "ur": "(خالی)", "roman": "(khali)"},
+    "not_in_cart": {"en": "{name} isn't in your cart.", "ur": "{name} آپ کی کارٹ میں نہیں ہے۔", "roman": "{name} aap ki cart mein nahi hai."},
+    "removed": {"en": "Removed {q} × {name}.", "ur": "{q} × {name} ہٹا دیا۔", "roman": "{q} × {name} hata diya."},
+    "now_empty": {"en": "\nYour cart is now empty.", "ur": "\nآپ کی کارٹ اب خالی ہے۔", "roman": "\nAap ki cart ab khali hai."},
+    "cart_empty": {"en": "Your cart is empty. What would you like to order?", "ur": "آپ کی کارٹ خالی ہے۔ کیا آرڈر کریں گے؟", "roman": "Aap ki cart khali hai. Kya order karenge?"},
+    "cart_header": {"en": "Here's your order so far:\n\n", "ur": "اب تک آپ کا آرڈر:\n\n", "roman": "Ab tak aap ka order:\n\n"},
+    "bill_empty": {"en": "You haven't ordered anything yet, so your bill is {zero}. Type **menu** to get started.",
+                   "ur": "آپ نے ابھی کچھ آرڈر نہیں کیا، اس لیے بل {zero} ہے۔ شروع کرنے کے لیے **مینو** لکھیں۔",
+                   "roman": "Aap ne abhi kuch order nahi kiya, is liye bill {zero} hai. Shuru karne ke liye **menu** likhein."},
+    "bill_header": {"en": "🧾 **Your bill**\n\n", "ur": "🧾 **آپ کا بل**\n\n", "roman": "🧾 **Aap ka bill**\n\n"},
+    "bill_footer": {"en": "\n\nType **confirm** to place this order.", "ur": "\n\nیہ آرڈر دینے کے لیے **آرڈر کنفرم کریں** لکھیں۔", "roman": "\n\nYeh order dene ke liye **confirm** likhein."},
+    "confirm_empty": {"en": "Your cart is empty, so there's nothing to confirm yet.", "ur": "آپ کی کارٹ خالی ہے، ابھی کنفرم کرنے کو کچھ نہیں۔", "roman": "Aap ki cart khali hai, abhi confirm karne ko kuch nahi."},
+    "confirm_ask": {"en": "Please review your order:\n\n{bill}\n\nShall I place it? (**yes** / **no**)",
+                    "ur": "اپنا آرڈر دیکھ لیں:\n\n{bill}\n\nکیا میں آرڈر لگا دوں؟ (**ہاں** / **نہیں**)",
+                    "roman": "Apna order dekh lein:\n\n{bill}\n\nKya main order laga doon? (**haan** / **nahi**)"},
+    "affirm_idle": {"en": "Great! What would you like to order?", "ur": "بہت اچھا! کیا آرڈر کریں گے؟", "roman": "Bohat acha! Kya order karenge?"},
+    "placed": {"en": "✅ Order **{oid}** has been sent to the kitchen!\nTotal: **{total}**. It will be ready in about {mins} minutes. Thank you!",
+               "ur": "✅ آرڈر **{oid}** کچن کو بھیج دیا گیا ہے!\nکل رقم: **{total}**۔ تقریباً {mins} منٹ میں تیار ہو جائے گا۔ شکریہ!",
+               "roman": "✅ Order **{oid}** kitchen ko bhej diya gaya hai!\nTotal: **{total}**. Taqreeban {mins} minute mein tayyar ho jaye ga. Shukriya!"},
+    "deny_pending": {"en": "No problem, I haven't placed it. You can add or remove items, or say **confirm** when ready.",
+                     "ur": "کوئی بات نہیں، آرڈر نہیں لگایا۔ آپ چیزیں شامل یا کم کر سکتے ہیں، تیار ہوں تو **آرڈر کنفرم کریں** لکھیں۔",
+                     "roman": "Koi baat nahi, order nahi lagaya. Aap cheezein add ya kam kar sakte hain, tayyar hon to **confirm** likhein."},
+    "deny_idle": {"en": "Okay! Let me know if you need anything.", "ur": "ٹھیک ہے! کچھ چاہیے ہو تو بتائیں۔", "roman": "Theek hai! Kuch chahiye ho to batayein."},
+    "cancel_empty": {"en": "Your cart is already empty.", "ur": "آپ کی کارٹ پہلے ہی خالی ہے۔", "roman": "Aap ki cart pehle hi khali hai."},
+    "cancelled": {"en": "I've cleared your cart. Would you like to start a new order?", "ur": "میں نے کارٹ خالی کر دی۔ نیا آرڈر شروع کریں؟", "roman": "Maine cart khali kar di. Naya order shuru karein?"},
+    "n_cost": {"en": "\n{q} would cost {amt}.", "ur": "\n{q} کی قیمت {amt} ہوگی۔", "roman": "\n{q} ki qeemat {amt} hogi."},
+    "which_dish": {"en": "Which dish would you like to know about?", "ur": "آپ کس ڈش کے بارے میں جاننا چاہتے ہیں؟", "roman": "Aap kis dish ke baare mein janna chahte hain?"},
+    "recommend": {"en": "Our customers love these:\n", "ur": "ہمارے گاہکوں کی پسندیدہ چیزیں:\n", "roman": "Hamare customers ki pasandeeda cheezein:\n"},
+    "handoff": {"en": "I've alerted a staff member and someone will be with you shortly. 🙋",
+                "ur": "میں نے عملے کو اطلاع دے دی ہے، کوئی جلد آپ کے پاس آئے گا۔ 🙋",
+                "roman": "Maine staff ko bata diya hai, koi jald aap ke paas aaye ga. 🙋"},
+    "sorry": {"en": "I'm really sorry about that. 😔 ", "ur": "اس کے لیے ہم بہت معذرت خواہ ہیں۔ 😔 ", "roman": "Iske liye hum bohat maazrat khwah hain. 😔 "},
+    "cant_help": {"en": "Sorry, I can't help with that yet.", "ur": "معذرت، میں ابھی اس میں مدد نہیں کر سکتا۔", "roman": "Maazrat, main abhi is mein madad nahi kar sakta."},
+    # bill labels
+    "subtotal": {"en": "Subtotal", "ur": "ذیلی ٹوٹل", "roman": "Subtotal"},
+    "discount": {"en": "Discount ({pct}% on orders over {thr})", "ur": "رعایت ({thr} سے زیادہ پر {pct}%)", "roman": "Discount ({thr} se zyada par {pct}%)"},
+    "tax": {"en": "Tax ({pct}%)", "ur": "ٹیکس ({pct}%)", "roman": "Tax ({pct}%)"},
+    "total": {"en": "Total", "ur": "کل رقم", "roman": "Total"},
+    "and": {"en": ", ", "ur": "، ", "roman": ", "},
+}
+
+CATEGORY_NAMES = {
+    "burgers": {"ur": "برگر"}, "pizza": {"ur": "پیزا"}, "desi": {"ur": "دیسی کھانے"}, "sides": {"ur": "سائیڈز"},
+    "drinks": {"ur": "مشروبات"}, "desserts": {"ur": "میٹھا"}, "deals": {"ur": "ڈیلز"},
+}
+
+
+def t(key: str, lang: str, **kw) -> str:
+    entry = STRINGS[key]
+    return entry.get(lang, entry["en"]).format(**kw)

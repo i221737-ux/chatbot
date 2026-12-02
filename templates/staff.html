@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ name }} – Staff Screen</title>
+<style>
+  body{margin:0;font-family:system-ui,Segoe UI,sans-serif;background:#1f1b17;color:#f5efe8}
+  header{padding:14px 20px;font-size:20px;font-weight:700;background:#c2410c}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;padding:16px}
+  .card{background:#2d2621;border-radius:12px;padding:14px;border-left:6px solid #888}
+  .new{border-color:#ef4444}.preparing{border-color:#f59e0b}.ready{border-color:#22c55e}.served,.resolved{opacity:.45;border-color:#666}
+  .help{background:#3b1f1f}
+  .top{display:flex;justify-content:space-between;font-weight:700}.time{color:#b8a99a;font-size:12px;margin:4px 0 8px}
+  ul{margin:6px 0;padding-left:18px}.tot{font-weight:700;margin-top:6px}
+  button{margin:8px 6px 0 0;padding:6px 10px;border:0;border-radius:8px;cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header>👨‍🍳 {{ name }} — Kitchen & Staff Screen <small style="font-weight:400;font-size:13px">(auto-refreshes)</small></header>
+<div class="grid" id="g"></div>
+<script>
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function setStatus(id,s){await fetch(`/api/orders/${id}/status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:s})});load();}
+async function load(){
+  const data=await (await fetch('/api/orders')).json();
+  document.getElementById('g').innerHTML=data.map(o=>{
+    if(o.type==='help') return `<div class="card help ${o.status}"><div class="top"><span>🙋 ${o.id}</span><span>${o.status}</span></div>
+      <div class="time">${o.time} · ${esc(o.reason)}</div>"${esc(o.message)}"<br>
+      ${o.status!=='resolved'?`<button onclick="setStatus('${o.id}','resolved')">Mark resolved</button>`:''}</div>`;
+    const next={new:'preparing',preparing:'ready',ready:'served'}[o.status];
+    return `<div class="card ${o.status}"><div class="top"><span>🧾 ${o.id}</span><span>${o.status}</span></div>
+      <div class="time">${o.time}</div><ul>${o.lines.map(l=>`<li>${l.qty} × ${esc(l.name)}</li>`).join('')}</ul>
+      <div class="tot">Total: Rs. ${Math.round(o.total).toLocaleString()}</div>
+      ${next?`<button onclick="setStatus('${o.id}','${next}')">Mark ${next}</button>`:''}</div>`;
+  }).join('') || '<p>No orders yet.</p>';
+}
+load(); setInterval(load,3000);
+</script>
+</body>
+</html>

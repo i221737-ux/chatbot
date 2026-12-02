@@ -1,0 +1,571 @@
+{
+  "restaurant": {
+    "name": "Spice Garden",
+    "currency": "Rs.",
+    "tax_rate": 0.05,
+    "discount_threshold": 3000,
+    "discount_rate": 0.1,
+    "hours": "We are open every day from 12:00 PM to 12:00 AM.",
+    "location": "Main Boulevard, near City Park. Dine-in, takeaway and delivery available.",
+    "payment": "We accept cash, debit/credit cards, and mobile wallets.",
+    "prep_minutes": 20,
+    "hours_ur": "ہم روزانہ دوپہر 12 بجے سے رات 12 بجے تک کھلے ہیں۔",
+    "hours_roman": "Hum rozana dopehar 12 baje se raat 12 baje tak khule hain.",
+    "location_ur": "مین بلیوارڈ، سٹی پارک کے قریب۔ ڈائن اِن، ٹیک اوے اور ڈیلیوری دستیاب ہے۔",
+    "location_roman": "Main Boulevard, City Park ke qareeb. Dine-in, takeaway aur delivery dastiyab hai.",
+    "payment_ur": "ہم کیش، ڈیبٹ/کریڈٹ کارڈ اور موبائل والٹ (ایزی پیسہ، جاز کیش) قبول کرتے ہیں۔",
+    "payment_roman": "Hum cash, debit/credit card aur mobile wallet (Easypaisa, JazzCash) qabool karte hain.",
+    "currency_ur": "روپے"
+  },
+  "categories": {
+    "burgers": [
+      "burger",
+      "burgers",
+      "برگر",
+      "برگرز"
+    ],
+    "pizza": [
+      "pizza",
+      "pizzas",
+      "پیزا",
+      "پیزے"
+    ],
+    "desi": [
+      "desi",
+      "pakistani",
+      "traditional",
+      "rice",
+      "bbq",
+      "دیسی",
+      "پاکستانی",
+      "desi khana"
+    ],
+    "sides": [
+      "sides",
+      "side",
+      "snacks",
+      "starters",
+      "appetizers",
+      "سائیڈز",
+      "سنیکس"
+    ],
+    "drinks": [
+      "drinks",
+      "drink",
+      "beverages",
+      "beverage",
+      "cold drinks",
+      "مشروبات",
+      "ڈرنکس",
+      "کولڈ ڈرنک",
+      "cold drink"
+    ],
+    "desserts": [
+      "desserts",
+      "dessert",
+      "sweets",
+      "sweet",
+      "میٹھا",
+      "میٹھے",
+      "سویٹ ڈش",
+      "meetha",
+      "sweet dish"
+    ],
+    "deals": [
+      "deals",
+      "deal",
+      "offers",
+      "combos",
+      "combo",
+      "specials",
+      "ڈیلز",
+      "ڈیل",
+      "آفرز",
+      "آفر",
+      "offer"
+    ]
+  },
+  "items": [
+    {
+      "id": "zinger",
+      "name": "Zinger Burger",
+      "category": "burgers",
+      "price": 650,
+      "aliases": [
+        "zinger burger",
+        "zinger",
+        "زنگر برگر",
+        "زنگر"
+      ],
+      "desc": "Crispy fried chicken fillet with mayo and lettuce.",
+      "popular": true,
+      "name_ur": "زنگر برگر",
+      "desc_ur": "کرسپی فرائیڈ چکن فلے، مایونیز اور سلاد کے ساتھ۔"
+    },
+    {
+      "id": "beefburger",
+      "name": "Beef Burger",
+      "category": "burgers",
+      "price": 750,
+      "aliases": [
+        "beef burger",
+        "بیف برگر"
+      ],
+      "desc": "Grilled beef patty with cheese and caramelised onions.",
+      "name_ur": "بیف برگر",
+      "desc_ur": "گرلڈ بیف پیٹی، چیز اور کیراملائزڈ پیاز کے ساتھ۔"
+    },
+    {
+      "id": "chickenburger",
+      "name": "Chicken Burger",
+      "category": "burgers",
+      "price": 550,
+      "aliases": [
+        "chicken burger",
+        "چکن برگر"
+      ],
+      "desc": "Grilled chicken patty with garlic sauce.",
+      "name_ur": "چکن برگر",
+      "desc_ur": "گرلڈ چکن پیٹی، گارلک ساس کے ساتھ۔"
+    },
+    {
+      "id": "doublepatty",
+      "name": "Double Patty Burger",
+      "category": "burgers",
+      "price": 950,
+      "aliases": [
+        "double patty burger",
+        "double patty",
+        "double burger",
+        "ڈبل پیٹی برگر",
+        "ڈبل برگر"
+      ],
+      "desc": "Two beef patties, double cheese.",
+      "name_ur": "ڈبل پیٹی برگر",
+      "desc_ur": "دو بیف پیٹیز، ڈبل چیز۔"
+    },
+    {
+      "id": "tikkapizza",
+      "name": "Chicken Tikka Pizza",
+      "category": "pizza",
+      "price": 1200,
+      "aliases": [
+        "chicken tikka pizza",
+        "tikka pizza",
+        "چکن تکہ پیزا",
+        "تکہ پیزا"
+      ],
+      "desc": "Spicy chicken tikka, onions and green chillies.",
+      "popular": true,
+      "name_ur": "چکن تکہ پیزا",
+      "desc_ur": "مصالحے دار چکن تکہ، پیاز اور ہری مرچ۔"
+    },
+    {
+      "id": "pepperoni",
+      "name": "Pepperoni Pizza",
+      "category": "pizza",
+      "price": 1300,
+      "aliases": [
+        "pepperoni pizza",
+        "pepperoni",
+        "پیپرونی پیزا",
+        "پیپرونی"
+      ],
+      "desc": "Classic beef pepperoni with mozzarella.",
+      "name_ur": "پیپرونی پیزا",
+      "desc_ur": "کلاسک بیف پیپرونی اور موزریلا۔"
+    },
+    {
+      "id": "margherita",
+      "name": "Margherita Pizza",
+      "category": "pizza",
+      "price": 1000,
+      "aliases": [
+        "margherita pizza",
+        "margherita",
+        "cheese pizza",
+        "مارگریٹا پیزا",
+        "مارگریٹا",
+        "چیز پیزا"
+      ],
+      "desc": "Tomato sauce, mozzarella and basil. Vegetarian.",
+      "name_ur": "مارگریٹا پیزا",
+      "desc_ur": "ٹماٹر ساس، موزریلا اور تلسی۔ سبزی خور۔"
+    },
+    {
+      "id": "fajita",
+      "name": "Fajita Pizza",
+      "category": "pizza",
+      "price": 1250,
+      "aliases": [
+        "fajita pizza",
+        "fajita",
+        "فاہیتا پیزا",
+        "فجیتا پیزا",
+        "فاہیتا",
+        "فجیتا"
+      ],
+      "desc": "Chicken fajita with peppers and onions.",
+      "name_ur": "فاہیتا پیزا",
+      "desc_ur": "چکن فاہیتا، شملہ مرچ اور پیاز کے ساتھ۔"
+    },
+    {
+      "id": "biryani",
+      "name": "Chicken Biryani",
+      "category": "desi",
+      "price": 450,
+      "aliases": [
+        "chicken biryani",
+        "biryani",
+        "biriyani",
+        "چکن بریانی",
+        "بریانی",
+        "bryani"
+      ],
+      "desc": "Fragrant spiced rice with chicken, served with raita.",
+      "popular": true,
+      "name_ur": "چکن بریانی",
+      "desc_ur": "خوشبودار مصالحے دار چاول چکن کے ساتھ، رائتے سمیت۔"
+    },
+    {
+      "id": "karahi",
+      "name": "Chicken Karahi",
+      "category": "desi",
+      "price": 1500,
+      "aliases": [
+        "chicken karahi",
+        "karahi",
+        "چکن کڑاہی",
+        "کڑاہی",
+        "karhai"
+      ],
+      "desc": "Half kg chicken cooked in tomato and green chilli gravy.",
+      "name_ur": "چکن کڑاہی",
+      "desc_ur": "آدھا کلو چکن، ٹماٹر اور ہری مرچ کی گریوی میں۔"
+    },
+    {
+      "id": "kebab",
+      "name": "Seekh Kebab",
+      "category": "desi",
+      "price": 600,
+      "aliases": [
+        "seekh kebab",
+        "seekh kabab",
+        "kebab",
+        "kabab",
+        "seekh",
+        "سیخ کباب",
+        "کباب"
+      ],
+      "desc": "4 pieces of minced beef kebabs off the grill.",
+      "name_ur": "سیخ کباب",
+      "desc_ur": "قیمے کے 4 سیخ کباب، گرل سے تازہ۔"
+    },
+    {
+      "id": "daal",
+      "name": "Daal Chawal",
+      "category": "desi",
+      "price": 350,
+      "aliases": [
+        "daal chawal",
+        "dal chawal",
+        "دال چاول",
+        "دال"
+      ],
+      "desc": "Yellow lentils with steamed rice. Vegetarian.",
+      "name_ur": "دال چاول",
+      "desc_ur": "پیلی دال اور ابلے ہوئے چاول۔ سبزی خور۔"
+    },
+    {
+      "id": "naan",
+      "name": "Naan",
+      "category": "desi",
+      "price": 50,
+      "aliases": [
+        "naan",
+        "nan",
+        "roti",
+        "نان",
+        "روٹی"
+      ],
+      "desc": "Fresh tandoori bread.",
+      "name_ur": "نان",
+      "desc_ur": "تازہ تندوری نان۔"
+    },
+    {
+      "id": "fries",
+      "name": "French Fries",
+      "category": "sides",
+      "price": 250,
+      "aliases": [
+        "french fries",
+        "fries",
+        "chips",
+        "فرنچ فرائز",
+        "فرائز",
+        "چپس"
+      ],
+      "desc": "Crispy salted fries.",
+      "name_ur": "فرنچ فرائز",
+      "desc_ur": "کرسپی نمکین فرائز۔"
+    },
+    {
+      "id": "loadedfries",
+      "name": "Loaded Fries",
+      "category": "sides",
+      "price": 450,
+      "aliases": [
+        "loaded fries",
+        "لوڈڈ فرائز"
+      ],
+      "desc": "Fries topped with cheese sauce, chicken and jalapenos.",
+      "name_ur": "لوڈڈ فرائز",
+      "desc_ur": "فرائز پر چیز ساس، چکن اور جلاپینو۔"
+    },
+    {
+      "id": "garlicbread",
+      "name": "Garlic Bread",
+      "category": "sides",
+      "price": 300,
+      "aliases": [
+        "garlic bread",
+        "گارلک بریڈ"
+      ],
+      "desc": "Toasted bread with garlic butter and herbs.",
+      "name_ur": "گارلک بریڈ",
+      "desc_ur": "لہسن مکھن اور جڑی بوٹیوں والی ٹوسٹڈ بریڈ۔"
+    },
+    {
+      "id": "nuggets",
+      "name": "Chicken Nuggets",
+      "category": "sides",
+      "price": 400,
+      "aliases": [
+        "chicken nuggets",
+        "nuggets",
+        "چکن نگٹس",
+        "نگٹس"
+      ],
+      "desc": "6 pieces with dip.",
+      "name_ur": "چکن نگٹس",
+      "desc_ur": "6 پیس، ڈِپ کے ساتھ۔"
+    },
+    {
+      "id": "coke",
+      "name": "Coke",
+      "category": "drinks",
+      "price": 120,
+      "aliases": [
+        "coke",
+        "coca cola",
+        "cola",
+        "pepsi",
+        "کوک",
+        "کولا",
+        "پیپسی"
+      ],
+      "desc": "Chilled 500ml bottle.",
+      "name_ur": "کوک",
+      "desc_ur": "ٹھنڈی 500 ملی لیٹر بوتل۔"
+    },
+    {
+      "id": "sprite",
+      "name": "Sprite",
+      "category": "drinks",
+      "price": 120,
+      "aliases": [
+        "sprite",
+        "7up",
+        "اسپرائٹ",
+        "سپرائٹ",
+        "سیون اپ"
+      ],
+      "desc": "Chilled 500ml bottle.",
+      "name_ur": "اسپرائٹ",
+      "desc_ur": "ٹھنڈی 500 ملی لیٹر بوتل۔"
+    },
+    {
+      "id": "water",
+      "name": "Mineral Water",
+      "category": "drinks",
+      "price": 80,
+      "aliases": [
+        "mineral water",
+        "water",
+        "منرل واٹر",
+        "پانی",
+        "pani",
+        "paani"
+      ],
+      "desc": "500ml bottle.",
+      "name_ur": "منرل واٹر",
+      "desc_ur": "500 ملی لیٹر بوتل۔"
+    },
+    {
+      "id": "lemonade",
+      "name": "Mint Lemonade",
+      "category": "drinks",
+      "price": 300,
+      "aliases": [
+        "mint lemonade",
+        "lemonade",
+        "منٹ لیمونیڈ",
+        "لیمونیڈ",
+        "لیموں پانی",
+        "nimbu pani"
+      ],
+      "desc": "Fresh lemon and mint, blended with ice.",
+      "popular": true,
+      "name_ur": "منٹ لیمونیڈ",
+      "desc_ur": "تازہ لیموں اور پودینہ، برف کے ساتھ بلینڈ۔"
+    },
+    {
+      "id": "lassi",
+      "name": "Lassi",
+      "category": "drinks",
+      "price": 200,
+      "aliases": [
+        "lassi",
+        "sweet lassi",
+        "لسی"
+      ],
+      "desc": "Traditional yoghurt drink.",
+      "name_ur": "لسی",
+      "desc_ur": "روایتی دہی کی لسی۔"
+    },
+    {
+      "id": "chai",
+      "name": "Chai",
+      "category": "drinks",
+      "price": 100,
+      "aliases": [
+        "chai",
+        "tea",
+        "doodh patti",
+        "چائے",
+        "چاۓ",
+        "chaye",
+        "chae"
+      ],
+      "desc": "Hot milk tea.",
+      "name_ur": "چائے",
+      "desc_ur": "گرم دودھ پتی چائے۔"
+    },
+    {
+      "id": "brownie",
+      "name": "Chocolate Brownie",
+      "category": "desserts",
+      "price": 350,
+      "aliases": [
+        "chocolate brownie",
+        "brownie",
+        "brownies",
+        "چاکلیٹ براؤنی",
+        "براؤنی"
+      ],
+      "desc": "Warm fudge brownie.",
+      "name_ur": "چاکلیٹ براؤنی",
+      "desc_ur": "گرم فج براؤنی۔"
+    },
+    {
+      "id": "icecream",
+      "name": "Ice Cream",
+      "category": "desserts",
+      "price": 250,
+      "aliases": [
+        "ice cream",
+        "icecream",
+        "آئس کریم"
+      ],
+      "desc": "Two scoops: vanilla, chocolate or mango.",
+      "name_ur": "آئس کریم",
+      "desc_ur": "دو اسکوپ: ونیلا، چاکلیٹ یا آم۔"
+    },
+    {
+      "id": "gulabjamun",
+      "name": "Gulab Jamun",
+      "category": "desserts",
+      "price": 200,
+      "aliases": [
+        "gulab jamun",
+        "gulab jaman",
+        "گلاب جامن"
+      ],
+      "desc": "2 pieces in warm sugar syrup.",
+      "name_ur": "گلاب جامن",
+      "desc_ur": "گرم شیرے میں 2 گلاب جامن۔"
+    },
+    {
+      "id": "kheer",
+      "name": "Kheer",
+      "category": "desserts",
+      "price": 250,
+      "aliases": [
+        "kheer",
+        "کھیر"
+      ],
+      "desc": "Rice pudding with cardamom and nuts.",
+      "name_ur": "کھیر",
+      "desc_ur": "الائچی اور میوے والی چاول کی کھیر۔"
+    },
+    {
+      "id": "deal1",
+      "name": "Zinger Meal (Deal 1)",
+      "category": "deals",
+      "price": 900,
+      "aliases": [
+        "zinger meal",
+        "zinger deal",
+        "deal 1",
+        "deal one",
+        "زنگر میل",
+        "ڈیل 1",
+        "ڈیل ایک",
+        "deal ek",
+        "deal aik"
+      ],
+      "desc": "Zinger Burger + French Fries + Coke. Save Rs. 120!",
+      "popular": true,
+      "name_ur": "زنگر میل (ڈیل 1)",
+      "desc_ur": "زنگر برگر + فرنچ فرائز + کوک۔ 120 روپے کی بچت!"
+    },
+    {
+      "id": "deal2",
+      "name": "Pizza Party (Deal 2)",
+      "category": "deals",
+      "price": 2200,
+      "aliases": [
+        "pizza party",
+        "pizza deal",
+        "deal 2",
+        "deal two",
+        "پیزا پارٹی",
+        "ڈیل 2",
+        "ڈیل دو",
+        "deal do"
+      ],
+      "desc": "Any 2 pizzas (Tikka/Fajita) + 1.5L drink.",
+      "name_ur": "پیزا پارٹی (ڈیل 2)",
+      "desc_ur": "کوئی سے 2 پیزا (تکہ/فاہیتا) + 1.5 لیٹر مشروب۔"
+    },
+    {
+      "id": "deal3",
+      "name": "Desi Feast (Deal 3)",
+      "category": "deals",
+      "price": 2000,
+      "aliases": [
+        "desi feast",
+        "desi deal",
+        "deal 3",
+        "deal three",
+        "دیسی دعوت",
+        "ڈیل 3",
+        "ڈیل تین",
+        "deal teen"
+      ],
+      "desc": "Chicken Karahi + 4 Naan + 2 Lassi.",
+      "name_ur": "دیسی دعوت (ڈیل 3)",
+      "desc_ur": "چکن کڑاہی + 4 نان + 2 لسی۔"
+    }
+  ]
+}

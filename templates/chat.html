@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ name }} – Order Assistant</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap">
+<style>
+  :root{--bg:#faf7f2;--card:#fff;--ink:#2b2118;--muted:#8a7d70;--accent:#c2410c;--accent2:#fff1e6;--line:#eadfd3}
+  *{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--accent);color:#fff;padding:14px 20px;font-size:20px;font-weight:700}
+  header small{font-weight:400;opacity:.85;font-size:13px;margin-left:8px}
+  .wrap{display:grid;grid-template-columns:280px 1fr 300px;gap:16px;padding:16px;height:calc(100vh - 56px)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto;padding:14px}
+  h3{margin:4px 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .cat{font-weight:700;margin:14px 0 6px;text-transform:capitalize}
+  .item{display:flex;justify-content:space-between;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+  .item:hover{background:var(--accent2)}.item span:last-child{color:var(--muted)}
+  #chat{display:flex;flex-direction:column;padding:0}
+  #log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:78%;padding:10px 14px;border-radius:14px;line-height:1.45;white-space:pre-wrap;font-size:14.5px}
+  .bot{background:var(--accent2);align-self:flex-start;border-bottom-left-radius:4px}
+  .me{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+  input{flex:1;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:0 18px;font-weight:600;cursor:pointer}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+  table{width:100%;font-size:14px;border-collapse:collapse}td{padding:5px 0}td:last-child{text-align:right}
+  .tot td{border-top:1px solid var(--line);font-weight:700;padding-top:8px}.empty{color:var(--muted);font-size:14px}
+  .msg.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Segoe UI",sans-serif;line-height:2.1;font-size:15.5px;text-align:right}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr;height:auto}#chat{height:70vh}}
+</style>
+</head>
+<body>
+<header>🍽️ {{ name }} <small>Order assistant</small></header>
+<div class="wrap">
+  <div class="panel"><h3>Menu</h3><div id="menu"></div><p class="empty">Tap an item to add it.</p></div>
+  <div class="panel" id="chat">
+    <div id="log"></div>
+    <div class="chips">
+      <span class="chip">Show menu</span><span class="chip">What do you recommend?</span>
+      <span class="chip">Bill please</span><span class="chip">Confirm my order</span><span class="chip">Talk to staff</span>
+      <span class="chip">مینو دکھائیں</span><span class="chip">بل دے دیں</span><span class="chip">menu dikhao</span>
+    </div>
+    <form id="f"><input id="q" autocomplete="off" dir="auto" placeholder="e.g. 2 zinger burgers and a coke  ·  do zinger aur ek coke chahiye  ·  مجھے دو بریانی چاہیے"><button>Send</button></form>
+  </div>
+  <div class="panel"><h3>Your order</h3><div id="bill"><p class="empty">Cart is empty.</p></div></div>
+</div>
+<script>
+const log = document.getElementById('log'), q = document.getElementById('q');
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+const isUrdu = s => /[؀-ۿ]/.test(s);
+let urduMode = false;
+function add(text, who){const d=document.createElement('div');d.className='msg '+who+(isUrdu(text)?' ur':'');d.dir='auto';d.innerHTML=who==='bot'?md(text):esc(text);log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function renderBill(b, cur){
+  b.lines.forEach(l=>{ if(urduMode) l.name=l.name_ur; });
+  const el=document.getElementById('bill');
+  if(!b.lines.length){el.innerHTML='<p class="empty">Cart is empty.</p>';return;}
+  const m=x=>cur+' '+Math.round(x).toLocaleString();
+  let h='<table>'+b.lines.map(l=>`<tr><td>${l.qty} × ${esc(l.name)}</td><td>${m(l.amount)}</td></tr>`).join('');
+  h+=`<tr><td>Subtotal</td><td>${m(b.subtotal)}</td></tr>`;
+  if(b.discount) h+=`<tr><td>Discount</td><td>−${m(b.discount)}</td></tr>`;
+  h+=`<tr><td>Tax</td><td>${m(b.tax)}</td></tr><tr class="tot"><td>Total</td><td>${m(b.total)}</td></tr></table>`;
+  el.innerHTML=h;
+}
+async function send(text){
+  if(!text.trim())return; add(text,'me'); q.value='';
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+  const d=await r.json(); urduMode=isUrdu(d.reply); add(d.reply,'bot'); renderBill(d.bill,d.currency);
+}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();send(q.value)};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>send(c.textContent));
+fetch('/api/menu').then(r=>r.json()).then(m=>{
+  const cur=m.restaurant.currency, el=document.getElementById('menu');
+  for(const cat of Object.keys(m.categories)){
+    el.insertAdjacentHTML('beforeend',`<div class="cat">${cat}</div>`);
+    m.items.filter(i=>i.category===cat).forEach(i=>{
+      const d=document.createElement('div');d.className='item';
+      d.innerHTML=`<span>${esc(i.name)}</span><span>${cur} ${i.price}</span>`;
+      d.onclick=()=>send('add 1 '+i.aliases[0]); el.appendChild(d);
+    });
+  }
+});
+send('hi');
+</script>
+</body>
+</html>
